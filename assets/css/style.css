@@ -387,3 +387,5 @@
   .nav-links.nav-pill,.nav-links.nav-pill.open{position:absolute;top:100%;left:0;right:0;bottom:auto;width:auto;height:auto;max-height:calc(100vh - var(--header-size) - 12px);max-height:calc(100dvh - var(--header-size) - 12px);overflow-x:hidden;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain;transform:none}
   .nav-links.nav-pill::-webkit-scrollbar{display:none;width:0;height:0}
 }
+:root[data-theme="light"] .menu-toggle{background:#fff;color:#304761;border-color:#274c7229}
+:root[data-theme="light"] .menu-toggle:hover{background:#edf4fc;border-color:#6d99c733;color:#1f4268}
