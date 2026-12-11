@@ -389,3 +389,13 @@
 }
 :root[data-theme="light"] .menu-toggle{background:#fff;color:#304761;border-color:#274c7229}
 :root[data-theme="light"] .menu-toggle:hover{background:#edf4fc;border-color:#6d99c733;color:#1f4268}
+
+/* Vídeo de demonstração em moldura de gravação */
+.recording-frame{min-width:0;padding:10px;border:1px solid #bdd6f02a;border-radius:18px;background:linear-gradient(145deg,#101d30,#0a1321);box-shadow:0 24px 65px #02071366}
+.recording-frame-top{height:30px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 7px;color:#8ca1bb;font-size:.56rem;font-weight:700;letter-spacing:.11em}
+.recording-frame-top>span:first-child{display:flex;align-items:center;gap:8px}
+.recording-frame-top i{width:7px;height:7px;border-radius:50%;background:#79d9b0;box-shadow:0 0 9px #79d9b080}
+.coding-video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border:1px solid #d2e2f018;border-radius:10px;background:#080d15}
+:root[data-theme="light"] .recording-frame{border-color:#4c6d8d2d;background:linear-gradient(145deg,#fff,#f0f5fb);box-shadow:0 24px 60px #47678918}
+:root[data-theme="light"] .recording-frame-top{color:#657a92}
+@media(max-width:600px){.recording-frame{padding:8px;border-radius:14px}.recording-frame-top{height:27px;padding-inline:5px;font-size:.5rem}.coding-video{border-radius:8px}}

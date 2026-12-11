@@ -361,3 +361,24 @@ if (navPill) {
 }
 
 
+
+// Controles acessíveis da demonstração em vídeo.
+const codingVideo = document.querySelector('#coding-video');
+if (introButton && introButtonText && codingVideo) {
+  const videoLabels = isEnglish
+    ? { play: 'Play video', pause: 'Pause video', replay: 'Replay video' }
+    : { play: 'Reproduzir vídeo', pause: 'Pausar vídeo', replay: 'Assistir novamente' };
+  const syncVideoButton = () => {
+    const playing = !codingVideo.paused && !codingVideo.ended;
+    introButton.setAttribute('aria-pressed', String(playing));
+    introButtonText.textContent = codingVideo.ended ? videoLabels.replay : (playing ? videoLabels.pause : videoLabels.play);
+  };
+  introButtonText.textContent = videoLabels.play;
+  introButton.addEventListener('click', () => {
+    if (codingVideo.paused || codingVideo.ended) {
+      if (codingVideo.ended) codingVideo.currentTime = 0;
+      codingVideo.play().catch(() => {});
+    } else codingVideo.pause();
+  });
+  ['play', 'pause', 'ended'].forEach((name) => codingVideo.addEventListener(name, syncVideoButton));
+}
