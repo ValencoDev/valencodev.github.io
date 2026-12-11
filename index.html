@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1c">
+  <meta name="description" content="Valenço Dev — portfólio de Gustavo, programador Python e desenvolvedor web. Sites, interfaces e soluções digitais com identidade.">
+  <meta name="author" content="Gustavo | Valenço Dev">
+  <title>Valenço Dev — Desenvolvimento Web</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{if(localStorage.getItem("valenco-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
+  <script>try{if(localStorage.getItem("valenco-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
+  <link rel="stylesheet" href="assets/css/style.css"><script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <header class="site-header"><nav class="nav wrap" aria-label="Navegação principal">
+    <a class="brand" href="#inicio" aria-label="Valenço Dev, início"><span class="brand-mark"><img src="assets/img/favicon.svg" alt=""></span><span>valenço<em>dev</em></span></a>
+    <div class="nav-controls"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar tema claro" title="Alternar tema"><span aria-hidden="true">☼</span></button><a class="language-toggle" href="index-en.html" lang="en" aria-label="View this site in English">EN</a><button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="menu-principal" aria-expanded="false">☰</button></div>
+    <div class="nav-links" id="menu-principal"><a href="#sobre">Sobre</a><a href="#tecnologias">Tecnologias</a><a href="#processo">Processo</a><a href="#projetos">Projeto</a><a href="#agora">Agora</a><a class="nav-cta" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a></div>
+  </nav></header>
+  <main id="conteudo">
+    <section class="hero" id="inicio"><div class="wrap hero-grid">
+      <div class="hero-copy fade"><span class="eyebrow">Programador Python · Desenvolvedor web</span><h1>Ideias que ganham vida <span>na web.</span></h1><p>Olá, eu sou Gustavo — no universo digital, <strong>Valenço Dev</strong>. Programo em Python e desenvolvo sites com HTML, CSS e JavaScript, criando experiências bonitas, rápidas e feitas para aproximar marcas e pessoas.</p><div class="hero-actions"><a class="button primary" href="#projetos">Explorar projetos <span aria-hidden="true">→</span></a><a class="button" href="#contato">Entrar em contato</a></div><div class="tech-stack" aria-label="Tecnologias"><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="hero-meta"><span class="status"></span> Aberto a novas oportunidades</div></div>
+      <div class="hero-art fade" role="img" aria-label="Cartão decorativo com um exemplo de código Python"><div class="glow"></div><div class="orbit"></div><div class="orbit two"></div><div class="code-card"><div class="card-top"><div class="dots"><i></i><i></i><i></i></div><span class="card-file">perfil.py</span><span class="language-pill">PYTHON</span></div><div class="code-window" aria-label="Exemplo de código Python">
+        <div class="line-numbers" aria-hidden="true">01<br>02<br>03<br>04<br>05<br>06</div><div class="code"><div class="comment"># construindo com intenção</div><div><span class="key">def</span> criar_site(nome):</div><div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="key">return</span> <span class="value">f"{nome} na web."</span></div><div class="code-empty" aria-hidden="true"></div><div>site = criar_site(<span class="value">"Valenço Dev"</span>)</div><div><span class="fn">print</span>(site)</div></div>
+      </div></div><div class="art-badges"><div class="floating float-a"><b class="float-monogram" aria-hidden="true">V.</b><span>Design com propósito</span></div><div class="floating float-b"><b class="badge-code-icon" aria-hidden="true">&lt;/&gt;</b><span>Feito com cuidado</span></div></div></div></div></section>
+    <section class="section" id="sobre"><div class="wrap about-grid fade"><div><span class="eyebrow">Um pouco sobre mim</span><h2>Tecnologia com um toque humano.</h2></div><div class="about-copy"><p>Sempre gostei de programação. Hoje, sou programador Python e crio sites com HTML, CSS e JavaScript. Gosto de transformar ideias em experiências digitais úteis, bonitas e fáceis de usar.</p><p>A cada projeto, sigo aprendendo e melhorando meu jeito de programar. Quero continuar evoluindo e criar soluções que ajudem pessoas e negócios de verdade.</p><div class="stats" aria-label="Tecnologias principais"><div class="stat"><strong>Python</strong><span>programação</span></div><div class="stat"><strong>HTML · CSS</strong><span>estrutura e estilo</span></div><div class="stat"><strong>JavaScript</strong><span>interatividade web</span></div></div></div></div></section>
+    <section class="section intro-video-section" id="apresentacao"><div class="wrap intro-video-layout">
+      <div class="intro-video-copy fade"><span class="eyebrow">Uma breve apresentação</span><h2>Prazer, sou o Gustavo.</h2><p>A apresentação percorre exemplos curtos de Python, HTML, CSS e JavaScript dentro de um editor animado.</p><button class="intro-play" id="play-intro" type="button" aria-pressed="false"><span class="play-icon" aria-hidden="true">▶</span><span class="play-label">Assistir apresentação</span></button><p class="video-transcript">Animação de código sem áudio. <a href="#sobre">Leia mais sobre mim</a>.</p></div>
+      <div class="intro-player fade" id="intro-player" role="group" aria-label="Animação de código da Valenço Dev"><div class="intro-player-grid"></div><div class="intro-player-glow"></div><div class="intro-player-top"><span class="brand-mark"><img src="assets/img/favicon.svg" alt=""></span><span>VALENÇO DEV <i>·</i> SESSÃO DE CÓDIGO</span><span class="player-live"><b></b> INTRO</span></div><div class="intro-code-content"><div class="intro-code-heading"><span class="intro-overline" id="intro-overline">PYTHON · 01 / 04</span><span class="intro-code-meta">EM EDIÇÃO</span></div><div class="intro-editor-tab"><span class="editor-file-dot"></span><span class="editor-file-name" id="intro-file-name">perfil.py</span><span class="editor-tab-spacer"></span><span class="editor-encoding">UTF-8</span><span class="editor-live"><i></i> AO VIVO</span></div><div class="intro-editor-body"><div class="intro-line-numbers" id="intro-line-numbers" aria-hidden="true">01</div><pre class="intro-code" aria-live="polite"><code id="intro-code"><span class="type-caret" aria-hidden="true"></span></code></pre></div></div><div class="intro-player-bottom"><div class="intro-progress"><span id="intro-progress"></span></div><span id="intro-scene-count">01 / 04</span></div></div>
+    </div></section>    <section class="section technologies" id="tecnologias"><div class="wrap">
+      <div class="section-head fade"><span class="eyebrow">Ferramentas que uso</span><h2>Tecnologia para tirar ideias do papel.</h2><p class="section-intro">Cada linguagem tem seu papel na criação de experiências úteis, claras e bem construídas.</p></div>
+      <div class="technology-grid">
+        <article class="technology-card fade"><span class="technology-symbol python" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#3776AB" d="M16 3c-6.2 0-6.6 2.7-6.6 2.7v4h7v1H7.2S4 10.3 4 16.1s3.2 5.8 3.2 5.8h3.6v-4.4s-.2-3.3 3.2-3.3h5.8c3 0 4.3-1.7 4.3-4.2V7.5C24.1 4 21.6 3 16 3Z"/><circle cx="18.8" cy="6.9" r="1" fill="#fff"/><path fill="#FFD343" d="M16 29c6.2 0 6.6-2.7 6.6-2.7v-4h-7v-1h9.2s3.2.4 3.2-5.4-3.2-5.8-3.2-5.8h-3.6v4.4s.2 3.3-3.2 3.3h-5.8c-3 0-4.3 1.7-4.3 4.2v2.5C7.9 28 10.4 29 16 29Z"/><circle cx="13.2" cy="25.1" r="1" fill="#fff"/></svg></span><div><h3>Python</h3><p>Para programar, automatizar tarefas e construir a lógica por trás de soluções digitais.</p></div><span class="technology-type">PROGRAMAÇÃO</span></article>
+        <article class="technology-card fade"><span class="technology-symbol html" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#E44D26" d="M5 3h22l-2 23-9 3-9-3L5 3Z"/><path fill="#F16529" d="M16 27V5h8.6l-1.7 19L16 27Z"/><path fill="#fff" d="M10 9h12l-.3 3H13l.3 3h8.1l-.8 8-4.6 1.5-4.6-1.5-.3-4h3l.1 1.8 1.8.6 1.8-.6.2-2.9h-8.2L10 9Z"/></svg></span><div><h3>HTML</h3><p>Para organizar o conteúdo das páginas com uma estrutura clara e acessível.</p></div><span class="technology-type">ESTRUTURA</span></article>
+        <article class="technology-card fade"><span class="technology-symbol css" aria-hidden="true"><svg viewBox="0 0 32 32"><path fill="#1572B6" d="M5 3h22l-2 23-9 3-9-3L5 3Z"/><path fill="#33A9DC" d="M16 27V5h8.6l-1.7 19L16 27Z"/><path fill="#fff" d="M10 9h12l-.3 3H13l.3 3h8.1l-.8 8-4.6 1.5-4.6-1.5-.3-4h3l.1 1.8 1.8.6 1.8-.6.2-2.9h-8.2L10 9Z"/></svg></span><div><h3>CSS</h3><p>Para definir a identidade visual e adaptar cada interface a diferentes telas.</p></div><span class="technology-type">ESTILO</span></article>
+        <article class="technology-card fade"><span class="technology-symbol js" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="2" fill="#F7DF1E"/><path fill="#17202B" d="M19.8 22.2c.5.8 1.1 1.3 2.3 1.3 1 0 1.6-.5 1.6-1.1 0-.8-.6-1.1-1.8-1.6l-.7-.3c-2-.8-3.3-1.8-3.3-3.9 0-1.9 1.5-3.4 3.9-3.4 1.7 0 3 .6 3.9 2.2l-2.1 1.3c-.5-.8-.9-1.1-1.7-1.1s-1.2.4-1.2 1c0 .7.4 1 1.5 1.5l.7.3c2.4 1 3.7 2 3.7 4.1 0 2.4-1.9 3.7-4.4 3.7-2.4 0-4-.9-4.8-2.6l2.4-1.4Zm-9.3.3c.5.9.9 1.6 1.9 1.6.9 0 1.4-.4 1.4-1.9v-8.8h2.9v8.8c0 3-1.8 4.4-4.2 4.4-2.3 0-3.6-1.2-4.3-2.7l2.3-1.4Z"/></svg></span><div><h3>JavaScript</h3><p>Para adicionar interações e deixar os sites mais dinâmicos e funcionais.</p></div><span class="technology-type">INTERATIVIDADE</span></article>
+      </div>
+    </div></section>    <section class="section services" id="servicos"><div class="wrap"><div class="section-head fade"><span class="eyebrow">O que eu faço</span><h2>Soluções digitais bem pensadas.</h2><p class="section-intro">Do primeiro esboço até os últimos detalhes, cada etapa é feita para deixar seu projeto bonito, intuitivo e pronto para crescer.</p></div><div class="service-grid">
+      <article class="service-card fade"><div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M8 13h8M8 16h5"/></svg></div><h3>Sites e landing pages</h3><p>Páginas modernas, adaptadas ao celular e pensadas para apresentar seu trabalho com clareza.</p></article>
+      <article class="service-card fade"><div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5M4 20l4.2-1 10.5-10.5a2.1 2.1 0 0 0-3-3L5.2 16 4 20Z"/><path d="M12 20h8"/></svg></div><h3>Design de interfaces</h3><p>Layouts elegantes e consistentes que tornam a experiência mais simples e agradável.</p></article>
+      <article class="service-card fade"><div class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4m8-8 4 4-4 4m-3-12-2 16"/></svg></div><h3>Desenvolvimento web</h3><p>Sites com HTML, CSS e JavaScript, além de soluções e automações desenvolvidas em Python.</p></article>
+    </div></div></section>
+    <section class="section process-section" id="processo"><div class="wrap">
+      <div class="section-head fade"><span class="eyebrow">Do primeiro papo à entrega</span><h2>Um processo simples,<br>feito em parceria.</h2><p class="section-intro">Cada etapa deixa o projeto mais claro e aproxima a ideia do resultado.</p></div>
+      <div class="process-grid">
+        <article class="process-step fade"><span class="process-number">01</span><h3>Entender a ideia</h3><p>Conversamos sobre o objetivo, as pessoas que vão usar e o que o projeto precisa resolver.</p></article>
+        <article class="process-step fade"><span class="process-number">02</span><h3>Planejar a solução</h3><p>Organizo o conteúdo, as páginas e os recursos para definir um caminho claro.</p></article>
+        <article class="process-step fade"><span class="process-number">03</span><h3>Desenvolver</h3><p>Construo o site com atenção ao visual, à navegação e ao funcionamento em diferentes telas.</p></article>
+        <article class="process-step fade"><span class="process-number">04</span><h3>Revisar e entregar</h3><p>Revemos os detalhes, faço os ajustes necessários e preparo tudo para você publicar.</p></article>
+      </div>
+    </div></section>
+    <section class="section now-section" id="agora"><div class="wrap"><div class="section-head fade"><span class="eyebrow">Agora</span><h2>Construindo, aprendendo, evoluindo.</h2><p class="section-intro">Estou refinando meu portfólio e criando experiências web cada vez mais cuidadas. Em paralelo, sigo praticando Python e transformando ideias em ferramentas úteis.</p></div><div class="now-grid"><article class="now-card fade"><div class="now-card-top"><span class="now-pulse" aria-hidden="true"></span><span>EM ANDAMENTO</span><span class="now-mark" aria-hidden="true">V.</span></div><h3>Projetos web</h3><p>Aprimoro projetos próprios e exploro formas de deixar cada site mais claro, rápido e agradável de usar.</p></article><article class="now-card fade"><div class="now-card-top"><span class="now-pulse" aria-hidden="true"></span><span>APRENDIZADO CONTÍNUO</span><span class="now-mark" aria-hidden="true">V.</span></div><h3>Python e desenvolvimento web</h3><p>Pratico Python e sigo aprofundando HTML, CSS e JavaScript para criar experiências completas, da interface à interação.</p></article></div></div></section>    <section class="section featured-section" id="projetos"><div class="wrap featured-layout">
+      <div class="featured-copy fade"><span class="eyebrow">Projeto em destaque</span><h2>Um organizador de tarefas, feito para usar.</h2><p>Uma pequena ferramenta para transformar planos em próximos passos. Adicione tarefas, acompanhe seu progresso e mantenha tudo salvo neste navegador.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Armazenamento local</span></div><p class="featured-note">Seus dados ficam neste dispositivo e não são enviados a um servidor.</p></div>
+      <div class="task-app fade" aria-label="Organizador de tarefas">
+        <div class="task-app-header"><div><span class="task-app-kicker">VALENÇO DEV · FERRAMENTA</span><h3>Meu organizador</h3></div><span class="task-counter" id="task-count">0 tarefas</span></div>
+        <form class="task-form" id="task-form"><label class="sr-only" for="task-input">Nome da tarefa</label><input id="task-input" name="task" type="text" maxlength="90" placeholder="O que você precisa fazer?" autocomplete="off" required><button type="submit" aria-label="Adicionar tarefa">+</button></form>
+        <div class="task-toolbar"><div class="task-filters" role="group" aria-label="Filtrar tarefas"><button type="button" class="task-filter active" data-filter="all" aria-pressed="true">Todas</button><button type="button" class="task-filter" data-filter="pending" aria-pressed="false">A fazer</button><button type="button" class="task-filter" data-filter="done" aria-pressed="false">Concluídas</button></div><span class="task-progress-label" id="task-progress-label">0% concluído</span></div>
+        <div class="task-progress-track" role="progressbar" aria-label="Progresso das tarefas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="task-progress"><span></span></div>
+        <ul class="task-list" id="task-list" aria-label="Lista de tarefas"></ul><p class="task-empty" id="task-empty">Adicione sua primeira tarefa para começar.</p><p class="task-feedback" id="task-feedback" aria-live="polite"></p>
+      </div>
+    </div></section>
+    <section class="section" id="contato"><div class="wrap"><div class="contact-box fade"><div><span class="eyebrow">Vamos criar juntos?</span><h2>Seu próximo projeto começa com uma conversa.</h2><p>Tem uma ideia ou quer tirar um projeto do papel? Me conte um pouco sobre ela.</p><div class="contact-details"><span>⌖ Projetos em todo o Brasil</span><div class="social-links" aria-label="Entre em contato e acompanhe meu trabalho">
+          <a class="social-link gmail-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=valencodev%40gmail.com&amp;su=Vamos%20conversar%20sobre%20um%20projeto" target="_blank" rel="noopener noreferrer" aria-label="Enviar e-mail para Valenço Dev" title="Gmail">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="gmail-envelope" d="M3.5 5.5h17v13h-17z"/><path class="gmail-m" d="m4 7 8 6 8-6"/></svg>
+          </a>
+          <a class="social-link" href="https://github.com/valencodev" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Valenço Dev" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1 1.73 2.56 3.03 1.94.1-.72.39-1.21.7-1.49-2.5-.28-5.13-1.28-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.69.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.29-2.63 5.28-5.14 5.56.4.35.75 1.03.75 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
+          </a>
+          <a class="social-link instagram-link" href="https://www.instagram.com/gvalencoo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Gustavo" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="instagram-dot" cx="17.5" cy="6.8" r="1"/></svg>
+          </a>
+        </div><span><span class="status"></span> Disponível para conversar</span></div></div><a class="button primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=valencodev%40gmail.com&amp;su=Vamos%20conversar%20sobre%20um%20projeto" target="_blank" rel="noopener noreferrer">Vamos conversar <span aria-hidden="true">↗</span></a></div></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#inicio"><span class="brand-mark"><img src="assets/img/favicon.svg" alt=""></span><span>valenço<em>dev</em></span></a><p class="footer-note">© <span id="year"></span> Gustavo · Valenço Dev. Todos os direitos reservados.</p><span>Feito com intenção e cuidado.</span></div></footer>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
