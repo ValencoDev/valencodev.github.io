@@ -8,6 +8,7 @@ const menu = document.querySelector('.nav-links');
 if (menuButton && menu) {
   const closeMenu = () => {
     menu.classList.remove('open');
+    document.body.classList.remove('menu-open');
     menuButton.setAttribute('aria-expanded', 'false');
     menuButton.setAttribute('aria-label', copy.open);
     menuButton.textContent = '☰';
@@ -15,12 +16,19 @@ if (menuButton && menu) {
   menuButton.addEventListener('click', () => {
     const open = !menu.classList.contains('open');
     menu.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', open ? copy.close : copy.open);
     menuButton.textContent = open ? '×' : '☰';
   });
   menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
+  menu.addEventListener('click', (event) => { if (event.target === menu) closeMenu(); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.classList.contains('open')) {
+      closeMenu();
+      menuButton.focus();
+    }
+  });
   document.addEventListener('click', (event) => {
     if (!menu.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
   });
@@ -283,4 +291,73 @@ if ('IntersectionObserver' in window) {
   }), { threshold: 0.12 });
   document.querySelectorAll('.fade').forEach((item) => observer.observe(item));
 } else document.querySelectorAll('.fade').forEach((item) => item.classList.add('visible'));
+
+
+// Sincroniza a opção destacada da cápsula com a seção que está na tela.
+const navPill = document.querySelector('.nav-pill');
+if (navPill) {
+  const pillLinks = [...navPill.querySelectorAll('.nav-pill-link[href^="#"]')];
+  const sections = pillLinks
+    .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
+    .filter((item) => item.section)
+    .sort((a, b) => {
+      const relation = a.section.compareDocumentPosition(b.section);
+      return relation & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
+  let lastCurrentLink = pillLinks.find((link) => link.classList.contains('is-current')) || null;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const positionPillIndicator = (link) => {
+    if (!link || navPill.clientWidth === 0) return;
+    const left = link.offsetLeft + link.offsetWidth / 2 - 12;
+    navPill.style.setProperty('--pill-indicator-x', `${left}px`);
+  };
+  const setCurrentLink = (currentLink) => {
+    if (!currentLink) return;
+    const changed = currentLink !== lastCurrentLink;
+    pillLinks.forEach((link) => {
+      const active = link === currentLink;
+      link.classList.toggle('is-current', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    positionPillIndicator(currentLink);
+    if (changed && !reduceMotion) {
+      const section = document.querySelector(currentLink.getAttribute('href'));
+      const content = section?.querySelector('.section-head, .about-grid, .featured-layout, .contact-box, .hero-grid') || section;
+      if (content) {
+        content.classList.remove('section-transition-in');
+        void content.offsetWidth;
+        content.classList.add('section-transition-in');
+        content.addEventListener('animationend', () => content.classList.remove('section-transition-in'), { once: true });
+      }
+    }
+    lastCurrentLink = currentLink;
+  };
+
+  navPill.addEventListener('click', (event) => {
+    const selected = event.target.closest('.nav-pill-link');
+    if (selected) setCurrentLink(selected);
+  });
+
+  let scrollSpyFrame = 0;
+  const updateCurrentSection = () => {
+    const marker = window.scrollY + (document.querySelector('.site-header')?.offsetHeight || 0) + Math.min(180, window.innerHeight * .35);
+    let current = null;
+    for (const item of sections) {
+      if (item.section.getBoundingClientRect().top + window.scrollY <= marker) current = item;
+      else break;
+    }
+    const fallback = sections.find((item) => item.link.getAttribute('href') === '#inicio') || sections[0];
+    setCurrentLink((current || fallback)?.link);
+    scrollSpyFrame = 0;
+  };
+  const scheduleScrollSpy = () => {
+    if (!scrollSpyFrame) scrollSpyFrame = window.requestAnimationFrame(updateCurrentSection);
+  };
+  window.addEventListener('scroll', scheduleScrollSpy, { passive: true });
+  window.addEventListener('resize', scheduleScrollSpy, { passive: true });
+  if (lastCurrentLink) window.requestAnimationFrame(() => positionPillIndicator(lastCurrentLink));
+  updateCurrentSection();
+}
+
 
