@@ -3,6 +3,78 @@ const copy = isEnglish
   ? { open: 'Open menu', close: 'Close menu', reopen: 'Reopen', complete: 'Complete', remove: 'Delete', task: 'task', tasks: 'tasks', empty: 'Add your first task to get started.', noFilter: 'No tasks in this filter.', saved: 'Task saved in this browser.', added: 'Task added, but it could not be saved on this device.', removed: 'Task deleted.' }
   : { open: 'Abrir menu', close: 'Fechar menu', reopen: 'Reabrir', complete: 'Concluir', remove: 'Excluir', task: 'tarefa', tasks: 'tarefas', empty: 'Adicione sua primeira tarefa para começar.', noFilter: 'Nenhuma tarefa neste filtro.', saved: 'Tarefa salva neste navegador.', added: 'Tarefa adicionada, mas não foi possível salvá-la neste dispositivo.', removed: 'Tarefa removida.' };
 
+// O robozinho atravessa a tela, para e acena nas duas extremidades.
+const siteRover = document.querySelector('.site-rover');
+if (siteRover && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const scheduleRoverRoute = () => {
+    window.setTimeout(() => siteRover.classList.add('rover-resting', 'rover-waving'), 3300);
+    window.setTimeout(() => siteRover.classList.remove('rover-resting', 'rover-waving'), 6600);
+    window.setTimeout(() => siteRover.classList.add('rover-resting', 'rover-waving'), 21000);
+    window.setTimeout(() => siteRover.classList.remove('rover-resting', 'rover-waving'), 25800);
+    window.setTimeout(scheduleRoverRoute, 30000);
+  };
+  window.setTimeout(scheduleRoverRoute, 1500);
+}
+
+// Miniatura do mascote que aparece por trás dos controles ao passar o mouse ou clicar.
+const buttonBotSelector = 'button:not(.theme-toggle):not(.menu-toggle), a.button, .project-try';
+const buttonBotSvg = '<svg viewBox="0 0 48 40" aria-hidden="true"><path class="button-bot-arm-shadow" d="M16 21Q9 24 8 32m24-11q7 3 8 11"/><path class="button-bot-arm" d="M16 21Q9 24 8 32m24-11q7 3 8 11"/><rect class="button-bot-hand" x="3" y="29" width="12" height="8" rx="4"/><g class="button-bot-arm-right"><path class="button-bot-arm-shadow" d="M32 21q7 3 8 11"/><path class="button-bot-arm" d="M32 21q7 3 8 11"/><rect class="button-bot-hand" x="34" y="29" width="12" height="8" rx="4"/></g><rect class="button-bot-shell" x="17" y="23" width="14" height="10" rx="3"/><path d="M21 27h6" stroke="#7ee2c1" stroke-width="1.2" stroke-linecap="round"/><path d="M24 7V3" stroke="#a4d2ff" stroke-width="2" stroke-linecap="round"/><circle class="button-bot-antenna" cx="24" cy="3" r="2"/><rect class="button-bot-face" x="13" y="7" width="22" height="22" rx="7"/><path d="M16 9q8-4 16 0" fill="none" stroke="#e0f1ff" stroke-opacity=".55" stroke-width="1"/><rect class="button-bot-visor" x="15" y="11" width="18" height="12" rx="4"/><circle class="button-bot-eye" cx="20" cy="16" r="2"/><circle class="button-bot-glint" cx="19.4" cy="15.4" r=".7"/><circle class="button-bot-eye" cx="28" cy="16" r="2"/><circle class="button-bot-glint" cx="27.4" cy="15.4" r=".7"/><path d="M21 20h6" stroke="#7ee2c1" stroke-width="1" stroke-linecap="round"/></svg>';
+const buttonBotTimers = new WeakMap();
+const addButtonBot = (control) => {
+  if (!control) return;
+  if (control.querySelector('.button-bot')) return;
+  const mascot = document.createElement('span');
+  mascot.className = 'button-bot';
+  mascot.setAttribute('aria-hidden', 'true');
+  mascot.innerHTML = buttonBotSvg;
+  control.classList.add('button-bot-trigger');
+  control.append(mascot);
+};
+const positionButtonBot = (control) => {
+  if (!control) return;
+  const rect = control.getBoundingClientRect();
+  const bounds = { top: 0, right: window.innerWidth, bottom: window.innerHeight, left: 0 };
+  for (let parent = control.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+    const style = window.getComputedStyle(parent);
+    if (/(auto|scroll|hidden|clip)/.test(style.overflowY)) {
+      const clip = parent.getBoundingClientRect();
+      bounds.top = Math.max(bounds.top, clip.top);
+      bounds.bottom = Math.min(bounds.bottom, clip.bottom);
+    }
+    if (/(auto|scroll|hidden|clip)/.test(style.overflowX)) {
+      const clip = parent.getBoundingClientRect();
+      bounds.left = Math.max(bounds.left, clip.left);
+      bounds.right = Math.min(bounds.right, clip.right);
+    }
+  }
+  const space = {
+    top: rect.top - bounds.top,
+    bottom: bounds.bottom - rect.bottom,
+    right: bounds.right - rect.right,
+    left: rect.left - bounds.left
+  };
+  const side = ['top', 'bottom', 'right', 'left'].find((candidate) => space[candidate] >= 42)
+    || Object.keys(space).reduce((best, candidate) => space[candidate] > space[best] ? candidate : best, 'top');
+  control.dataset.botSide = side;
+};
+const prepareButtonBot = (control) => {
+  if (!control) return;
+  addButtonBot(control);
+  positionButtonBot(control);
+};
+document.querySelectorAll(buttonBotSelector).forEach(prepareButtonBot);
+document.addEventListener('pointerover', (event) => prepareButtonBot(event.target.closest(buttonBotSelector)));
+document.addEventListener('focusin', (event) => prepareButtonBot(event.target.closest(buttonBotSelector)));
+document.addEventListener('click', (event) => {
+  const control = event.target.closest(buttonBotSelector);
+  if (!control) return;
+  prepareButtonBot(control);
+  control.classList.remove('button-bot-pop');
+  window.requestAnimationFrame(() => control.classList.add('button-bot-pop'));
+  window.clearTimeout(buttonBotTimers.get(control));
+  buttonBotTimers.set(control, window.setTimeout(() => control.classList.remove('button-bot-pop'), 1050));
+});
+
 const menuButton = document.querySelector('.menu-toggle');
 const menu = document.querySelector('.nav-links');
 if (menuButton && menu) {
@@ -305,13 +377,24 @@ if (navPill) {
       return relation & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
     });
   let lastCurrentLink = pillLinks.find((link) => link.classList.contains('is-current')) || null;
+  let pendingNavigation = null;
+  let pendingNavigationTimer = 0;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const releasePendingNavigation = (delay = 220) => {
+    window.clearTimeout(pendingNavigationTimer);
+    pendingNavigationTimer = window.setTimeout(() => {
+      pendingNavigation = null;
+      scheduleScrollSpy();
+    }, delay);
+  };
   const positionPillIndicator = (link) => {
     if (!link || navPill.clientWidth === 0) return;
-    const left = link.offsetLeft + link.offsetWidth / 2 - 12;
+    const width = Math.min(32, Math.max(20, link.offsetWidth * 0.38));
+    const left = link.offsetLeft + link.offsetWidth / 2 - width / 2;
     navPill.style.setProperty('--pill-indicator-x', `${left}px`);
+    navPill.style.setProperty('--pill-indicator-width', `${width}px`);
   };
-  const setCurrentLink = (currentLink) => {
+  const setCurrentLink = (currentLink, animateSection = true) => {
     if (!currentLink) return;
     const changed = currentLink !== lastCurrentLink;
     pillLinks.forEach((link) => {
@@ -321,7 +404,7 @@ if (navPill) {
       else link.removeAttribute('aria-current');
     });
     positionPillIndicator(currentLink);
-    if (changed && !reduceMotion) {
+    if (changed && animateSection && !reduceMotion) {
       const section = document.querySelector(currentLink.getAttribute('href'));
       const content = section?.querySelector('.section-head, .about-grid, .featured-layout, .contact-box, .hero-grid') || section;
       if (content) {
@@ -336,11 +419,16 @@ if (navPill) {
 
   navPill.addEventListener('click', (event) => {
     const selected = event.target.closest('.nav-pill-link');
-    if (selected) setCurrentLink(selected);
+    if (selected) {
+      pendingNavigation = selected;
+      setCurrentLink(selected, false);
+      releasePendingNavigation(1500);
+    }
   });
 
   let scrollSpyFrame = 0;
   const updateCurrentSection = () => {
+    if (pendingNavigation) { scrollSpyFrame = 0; return; }
     const marker = window.scrollY + (document.querySelector('.site-header')?.offsetHeight || 0) + Math.min(180, window.innerHeight * .35);
     let current = null;
     for (const item of sections) {
@@ -354,7 +442,13 @@ if (navPill) {
   const scheduleScrollSpy = () => {
     if (!scrollSpyFrame) scrollSpyFrame = window.requestAnimationFrame(updateCurrentSection);
   };
-  window.addEventListener('scroll', scheduleScrollSpy, { passive: true });
+  window.addEventListener('scroll', () => {
+    scheduleScrollSpy();
+    if (pendingNavigation) releasePendingNavigation(220);
+  }, { passive: true });
+  document.addEventListener('scrollend', () => {
+    if (pendingNavigation) releasePendingNavigation(80);
+  }, { passive: true });
   window.addEventListener('resize', scheduleScrollSpy, { passive: true });
   if (lastCurrentLink) window.requestAnimationFrame(() => positionPillIndicator(lastCurrentLink));
   updateCurrentSection();
