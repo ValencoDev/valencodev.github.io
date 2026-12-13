@@ -11,3 +11,6 @@
 .ver-pacotes{color:var(--blue);font-weight:600;white-space:nowrap}
 .pacote .preco{font:800 1.8rem var(--display);color:var(--blue)}
 .pacote button.button{background:transparent;color:var(--text);cursor:pointer}
+.avatar{display:block;width:120px;height:120px;margin-bottom:20px;border-radius:50%;border:3px solid var(--blue)}
+.zap-flutuante{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25d366;color:#06230f;box-shadow:0 8px 24px #0006}
+.zap-flutuante svg{width:30px;height:30px}
