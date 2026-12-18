@@ -17,46 +17,6 @@
 .art-badges .floating{position:static;padding:9px 11px;gap:8px;font-size:.72rem;white-space:nowrap;transform:none}
 .art-badges .floating b{font-size:1rem}
 .code-card{transform:none}
-.site-rover{position:fixed;z-index:5;left:0;bottom:clamp(8px,2.5vh,24px);width:54px;height:76px;pointer-events:none;opacity:0;filter:drop-shadow(0 5px 9px #02071355);animation:rover-cross 30s linear 1.5s infinite}
-.site-rover:after{content:"";position:absolute;left:18%;right:18%;bottom:0;height:4px;border-radius:50%;background:#80baff66;filter:blur(3px)}
-.rover-body{transform-box:view-box;transform-origin:50% 68%;animation:rover-bob .52s ease-in-out infinite}
-.rover-eye{fill:url(#rover-eye-glow);filter:drop-shadow(0 0 2px #78bdff)}.rover-eye-glint{fill:#f4fbff}.rover-face{fill:url(#rover-metal);stroke:#8fc5ff;stroke-width:2.2}.rover-shell{fill:url(#rover-shell-metal);stroke:#8fc5ff;stroke-width:2.2}.rover-detail{fill:#7ee2c1}.rover-joint{fill:#a4d2ff;stroke:#355573;stroke-width:1}
-.rover-leg{transform-box:view-box}.rover-leg-a{transform-origin:43.75% 70%;animation:rover-step .52s ease-in-out infinite}.rover-leg-b{transform-origin:56.25% 70%;animation:rover-step .52s ease-in-out -.26s infinite}
-.rover-arm{transform-box:view-box}.rover-arm-a{transform-origin:32.5% 46%;animation:rover-arm .52s ease-in-out infinite}.rover-arm-b{transform-origin:67.5% 46%;animation:rover-arm .52s ease-in-out -.26s infinite}.rover-wave-forearm{transform-box:view-box;transform-origin:77.5% 52%}
-@keyframes rover-cross{0%,4%{opacity:0;transform:translateX(-70px)}6%,11%{opacity:.92;transform:translateX(0)}22%{opacity:.92;transform:translateX(0)}70%,74%{opacity:.92;transform:translateX(calc(100vw - 58px))}86%{opacity:.92;transform:translateX(calc(100vw - 58px))}92%,100%{opacity:0;transform:translateX(calc(100vw + 70px))}}
-@keyframes rover-step{0%,100%{transform:rotate(-19deg)}50%{transform:rotate(19deg)}}
-@keyframes rover-arm{0%,100%{transform:rotate(12deg)}50%{transform:rotate(-12deg)}}
-@keyframes rover-wave{0%,100%{transform:rotate(-116deg)}50%{transform:rotate(-145deg)}}
-@keyframes rover-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
-.site-rover.rover-resting .rover-body{animation:none}
-.site-rover.rover-resting .rover-leg-a{animation:none;transform:rotate(-7deg)}
-.site-rover.rover-resting .rover-leg-b{animation:none;transform:rotate(7deg)}
-.site-rover.rover-resting .rover-arm-a{animation:none;transform:rotate(0)}
-.site-rover.rover-waving .rover-arm-b{animation:none;transform:rotate(0)}
-.site-rover.rover-waving .rover-wave-forearm{animation:rover-wave .38s ease-in-out infinite}
-:root[data-theme="light"] .rover-face,:root[data-theme="light"] .rover-shell{fill:#edf5ff;stroke:#4b83bd}
-:root[data-theme="light"] .rover-eye,:root[data-theme="light"] .rover-joint{fill:#397bb8}
-:root[data-theme="light"] .rover-detail{fill:#258c70}
-@media(max-width:600px){.site-rover{width:42px;height:60px;bottom:6px;animation-duration:28s;filter:drop-shadow(0 3px 6px #02071344)}}
-@media(prefers-reduced-motion:reduce){.site-rover{animation:none;opacity:.8;left:auto;right:12px}.rover-body,.rover-leg-a,.rover-leg-b,.rover-arm-a,.rover-arm-b{animation:none}}
-.button-bot-trigger{position:relative;isolation:isolate;overflow:visible!important}
-.button-bot{position:absolute;z-index:-1;left:50%;bottom:calc(100% - 8px);display:block;width:34px;height:34px;opacity:0;pointer-events:none;transform:translate(-50%,17px) scale(.76);transform-origin:50% 100%;transition:opacity .16s ease,transform .28s cubic-bezier(.2,.8,.2,1)}
-.button-bot-trigger[data-bot-side="bottom"] .button-bot{top:calc(100% - 8px);bottom:auto;transform:translate(-50%,-17px) scale(.76)}
-.button-bot-trigger[data-bot-side="left"] .button-bot{left:auto;right:calc(100% - 8px);top:50%;bottom:auto;transform:translate(17px,-50%) scale(.76)}
-.button-bot-trigger[data-bot-side="right"] .button-bot{left:calc(100% - 8px);right:auto;top:50%;bottom:auto;transform:translate(-17px,-50%) scale(.76)}
-.button-bot svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 5px #02071366)}
-.button-bot-face{fill:#29445f;stroke:#9acbfa;stroke-width:2}.button-bot-visor{fill:#0d1b2d;stroke:#83bdff;stroke-opacity:.7;stroke-width:.8}.button-bot-shell{fill:#203954;stroke:#83bdff;stroke-width:1.5}.button-bot-eye{fill:#a4d2ff;filter:drop-shadow(0 0 1.5px #8fc5ff)}.button-bot-glint{fill:#fff}.button-bot-arm-shadow{fill:none;stroke:#101c2b;stroke-width:5.4;stroke-linecap:round}.button-bot-arm{fill:none;stroke:#83bdff;stroke-width:3.2;stroke-linecap:round}.button-bot-hand{fill:#29445f;stroke:#9acbfa;stroke-width:1.3}.button-bot-antenna{fill:#7ee2c1}.button-bot-arm-right{transform-box:view-box;transform-origin:66.67% 57.5%}
-.button-bot-trigger:hover .button-bot,.button-bot-trigger:focus-visible .button-bot,.button-bot-trigger.button-bot-pop .button-bot{opacity:1;transform:translate(-50%,-5px) scale(1)}
-.button-bot-trigger[data-bot-side="bottom"]:hover .button-bot,.button-bot-trigger[data-bot-side="bottom"]:focus-visible .button-bot,.button-bot-trigger[data-bot-side="bottom"].button-bot-pop .button-bot{transform:translate(-50%,5px) scale(1)}
-.button-bot-trigger[data-bot-side="left"]:hover .button-bot,.button-bot-trigger[data-bot-side="left"]:focus-visible .button-bot,.button-bot-trigger[data-bot-side="left"].button-bot-pop .button-bot{transform:translate(-5px,-50%) scale(1)}
-.button-bot-trigger[data-bot-side="right"]:hover .button-bot,.button-bot-trigger[data-bot-side="right"]:focus-visible .button-bot,.button-bot-trigger[data-bot-side="right"].button-bot-pop .button-bot{transform:translate(5px,-50%) scale(1)}
-.button-bot-trigger:hover .button-bot-arm-right,.button-bot-trigger:focus-visible .button-bot-arm-right,.button-bot-trigger.button-bot-pop .button-bot-arm-right{animation:button-bot-wave .5s ease-in-out 2}
-@keyframes button-bot-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-48deg)}}
-@keyframes button-bot-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.2px)}}
-:is(.button-bot-trigger:hover,.button-bot-trigger:focus-visible,.button-bot-trigger.button-bot-pop) .button-bot svg{animation:button-bot-bob .75s ease-in-out 2}
-:root[data-theme="light"] .button-bot-face,:root[data-theme="light"] .button-bot-shell,:root[data-theme="light"] .button-bot-hand{fill:#edf5ff;stroke:#4b83bd}
-:root[data-theme="light"] .button-bot-eye{fill:#397bb8}
-@media(prefers-reduced-motion:reduce){.button-bot{transition:none}}
 .email-link{color:#c5d4e8;text-decoration:underline;text-decoration-color:#6ea8ef66;text-underline-offset:3px}
 @media(max-width:600px){.art-badges{gap:6px;bottom:0}.art-badges .floating{padding:8px 9px;font-size:.65rem}.art-badges .floating b{font-size:.9rem}.contact-details{gap:12px}}
 
@@ -230,10 +190,12 @@
 :root[data-theme="light"] .project-story{background:linear-gradient(90deg,#dcecffb3,transparent)}
 :root[data-theme="light"] .project-story-label,:root[data-theme="light"] .project-try{color:#386da5}
 /* E-mail apresentado como contato direto e fácil de localizar */
-.contact-email{width:max-content;max-width:100%;display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:9px 12px;border:1px solid #7fb6f344;border-radius:9px;background:#4b91df12;color:#b8d8ff;font-size:.9rem;font-weight:650;letter-spacing:.01em;transition:background .2s,border-color .2s,transform .2s}
+.contact-location{display:block;margin-top:14px;color:#aebfd4;font-size:.82rem}
+.contact-email{width:max-content;max-width:100%;display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:9px 12px;border:1px solid #7fb6f344;border-radius:9px;background:#4b91df12;color:#b8d8ff;font-size:.9rem;font-weight:650;letter-spacing:.01em;transition:background .2s,border-color .2s,transform .2s}
 .contact-email span:last-child{color:#82bdff;font-size:1rem}
 .contact-email:hover{transform:translateY(-2px);border-color:#8cc5ff88;background:#4b91df20}
 :root[data-theme="light"] .contact-email{background:#e8f2ff;color:#315d8d;border-color:#527ca533}
+:root[data-theme="light"] .contact-location{color:#63778f}
 :root[data-theme="light"] .contact-email span:last-child{color:#477fbc}
 @media(max-width:600px){.contact-email{font-size:.84rem}}
 /* Apresentação editorial do projeto em destaque */
